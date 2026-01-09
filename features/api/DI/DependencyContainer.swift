@@ -22,5 +22,10 @@ public final class DependencyContainer {
         return LoginUseCaseImpl(authRepository: authRepository)
     }()
 
+    // Localidades repository (network-backed)
+    public lazy var localidadesRepository: LocalidadesRepository = {
+        return LocalidadesRepositoryImpl(api: apiNetworkRepository)
+    }()
+
     public init() {}
 }

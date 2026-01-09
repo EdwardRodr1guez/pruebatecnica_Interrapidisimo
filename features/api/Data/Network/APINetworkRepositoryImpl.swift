@@ -55,6 +55,8 @@ public final class APINetworkRepositoryImpl: APINetworkRepository {
             }
             return data
         } catch {
+            // Log network error for debugging (useful during local development)
+            print("[APINetworkRepositoryImpl][GET] Network error for URL: \(url.absoluteString) -> \(error.localizedDescription) \(String(describing: error))")
             throw APIException.network(error: error)
         }
     }
@@ -94,6 +96,8 @@ public final class APINetworkRepositoryImpl: APINetworkRepository {
             }
             return data
         } catch {
+            // Log network error for debugging (useful during local development)
+            print("[APINetworkRepositoryImpl][POST] Network error for URL: \(url.absoluteString) -> \(error.localizedDescription) \(String(describing: error))")
             throw APIException.network(error: error)
         }
     }
